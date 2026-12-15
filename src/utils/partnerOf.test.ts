@@ -5,6 +5,7 @@ import type { Message } from "../types";
 test("если я отправитель, собеседник — получатель", () => {
   const message: Message = {
     id: "1",
+    reply_to: null,
     sender_id: "me",
     receiver_id: "ann",
     text: "hi",
@@ -16,6 +17,7 @@ test("если я отправитель, собеседник — получа�
 test("если я получатель, собеседник — отправитель", () => {
   const message: Message = {
     id: "2",
+    reply_to: null,
     sender_id: "ann",
     receiver_id: "me",
     text: "hi",

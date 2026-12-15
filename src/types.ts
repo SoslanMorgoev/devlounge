@@ -7,6 +7,7 @@ export type User = {
 };
 export type Message = {
   id: string;
+  reply_to: string | null;
   sender_id: string;
   receiver_id: string;
   text: string;
@@ -14,6 +15,7 @@ export type Message = {
 };
 export type NewMessage = {
   sender_id: string;
+  reply_to: string | null;
   receiver_id: string;
   text: string;
 };

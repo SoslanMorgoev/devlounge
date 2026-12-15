@@ -22,6 +22,8 @@ function ChatPage() {
   const { data: user, isPending, isError } = useProfile(id);
   const deleteMessage = useDeleteMessage();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [replyTo, setReplyTo] = useState<string | null>(null);
+  const messageInfo = messages?.find((i) => i.id === replyTo);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -48,6 +50,11 @@ function ChatPage() {
               className={message.sender_id === me?.id ? "msgme" : "msgthem"}
               key={message.id}
             >
+              {message.reply_to && (
+                <div className="quote">
+                  {messages.find((m) => m.id === message.reply_to)?.text}
+                </div>
+              )}
               {message.sender_id === me?.id ? (
                 <div className="messageText">
                   <button
@@ -66,7 +73,16 @@ function ChatPage() {
                 </div>
               ) : (
                 <div className="messageText">
-                  <button className="textButton">{message.text}</button>
+                  <button
+                    className="textButton"
+                    onClick={() =>
+                      setSelectedId(
+                        selectedId === message.id ? null : message.id,
+                      )
+                    }
+                  >
+                    {message.text}
+                  </button>
                   <span className="messageTime">
                     {formatTime(message.created_at)}
                   </span>
@@ -76,12 +92,22 @@ function ChatPage() {
                 <div className="deleteMessage">
                   <button
                     onClick={() => {
-                      deleteMessage.mutate(message.id);
-                      new Audio("/deleteSms.mp3").play();
+                      setReplyTo(message.id);
+                      setSelectedId(null);
                     }}
                   >
-                    Delete
+                    Reply
                   </button>
+                  {message.sender_id === me?.id && (
+                    <button
+                      onClick={() => {
+                        deleteMessage.mutate(message.id);
+                        new Audio("/deleteSms.mp3").play();
+                      }}
+                    >
+                      Delete
+                    </button>
+                  )}
                   <button onClick={() => setSelectedId(null)}>Cancel</button>
                 </div>
               )}
@@ -91,7 +117,6 @@ function ChatPage() {
         </ul>
       </div>
       <form
-        className="conversationForm"
         onSubmit={async (e) => {
           e.preventDefault();
           const text = messageInput.trim();
@@ -99,23 +124,47 @@ function ChatPage() {
           sendMessage.mutate(
             {
               sender_id: me.id,
+              reply_to: replyTo,
               receiver_id: userId,
               text: messageInput.trim(),
             },
             {
               onSuccess: () => {
                 setMessageInput("");
+                setReplyTo(null);
               },
             },
           );
         }}
       >
-        <input
-          ref={inputRef}
-          value={messageInput}
-          onChange={(e) => setMessageInput(e.target.value)}
-        />
-        <button type="submit">✉️</button>
+        {replyTo !== null && (
+          <div className="replyingTo">
+            <div className="replyClose">
+              <p>
+                {messageInfo?.sender_id === me?.id
+                  ? "You"
+                  : `Reply to ${user.name}`}
+              </p>
+              <button
+                type="button"
+                id="closeButton"
+                onClick={() => setReplyTo(null)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <p>{messageInfo?.text}</p>
+          </div>
+        )}
+        <div className="conversationForm">
+          <input
+            ref={inputRef}
+            value={messageInput}
+            onChange={(e) => setMessageInput(e.target.value)}
+          />
+          <button type="submit">✉️</button>
+        </div>
       </form>
     </div>
   );

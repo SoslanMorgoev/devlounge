@@ -28,6 +28,23 @@ a {
   justify-content: center;
   align-items: center;
 }
+.replyClose {
+  display: flex;
+  justify-content: space-between;
+}
+.replyClose p {
+  color: var(--chatsList);
+}
+.replyClose #closeButton {
+  justify-content: flex-end;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--issue);
+  margin-left: auto;
+  margin-bottom: auto;
+  margin-top: auto;
+  font-size: 0.6rem;
+}
 
 .popUp {
   padding: 10px;
@@ -43,6 +60,8 @@ a {
   justify-content: flex-end;
   margin-left: auto;
   border: none;
+  border-radius: 5px;
+  background-color: var(--issue);
 }
 .popUp a {
   text-decoration: none;
@@ -159,6 +178,16 @@ a {
 }
 .conversationForm button {
   font-size: 1.2rem;
+}
+.replyingTo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-bottom: 0px;
+  background-color: var(--newsBg);
+  border-radius: 10px;
+  padding: 0px 10px;
+  max-width: fit-content;
 }
 
 main {
@@ -473,6 +502,12 @@ main {
   font-size: 0.6rem;
   font-weight: bold;
   margin-left: 4px;
+}
+.quote {
+  background-color: rgba(241, 208, 98, 0.267);
+  padding: 5px;
+  color: var(--text);
+  border-radius: 6px;
 }
 
 @media (max-width: 600px) {
