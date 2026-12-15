@@ -48,3 +48,30 @@ create policy "Users can send messages as themselves"
 
 -- Send realtime notifications about new messages
 alter publication supabase_realtime add table messages;
+
+alter table messages add column reply_to uuid references messages(id) on delete set null;
+
+
+create table posts (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references profiles(id) on delete cascade,
+  text text not null check (char_length(text) between 1 and 2000),
+  created_at timestamptz not null default now()
+);
+
+alter table posts enable row level security;
+
+create policy "Logged in users can see posts"
+  on posts for select
+  to authenticated
+  using (true);
+
+create policy "Users can create their own posts"
+  on posts for insert
+  to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users can delete their own posts"
+  on posts for delete
+  to authenticated
+  using ((select auth.uid()) = user_id);
