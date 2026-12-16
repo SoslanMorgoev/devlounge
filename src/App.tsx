@@ -13,6 +13,7 @@ import { supabase } from "./lib/supabase";
 import { useAuthStore } from "./store/authStore";
 import { RequireAuth } from "./components/RequireAuth";
 import { useMessageRealtime } from "./hooks/useMessageRealtime";
+import { PostsPage } from "./pages/PostsPage";
 
 function App() {
   const setUser = useAuthStore((state) => state.setUser);
@@ -75,6 +76,14 @@ function App() {
             element={
               <RequireAuth>
                 <AccountPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/posts"
+            element={
+              <RequireAuth>
+                <PostsPage />
               </RequireAuth>
             }
           />

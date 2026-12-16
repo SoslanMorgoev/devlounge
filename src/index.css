@@ -10,6 +10,7 @@
   --issue: #ff5c72c3;
   --newsBg: #1d212c;
   --overlay: #0d0f14cc;
+  --choose: rgba(52, 246, 52, 0.58);
 }
 body {
   background: var(--bg);
@@ -131,22 +132,43 @@ a {
 .navigationList {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 6px;
   padding: 5px;
-  font-size: 1.2rem;
+  font-size: 1rem;
   list-style: none;
 }
 .navigationList a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
   text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  transform: background-color 0.2s;
 }
-.active {
-  color: var(--accent);
+.navigationList a:hover {
+  background-color: var(--surface);
+}
+.navigationList a.active {
+  background-color: var(--accent);
+  color: var(--bg);
   font-weight: bold;
 }
+
 .filters {
   display: flex;
   gap: 10px;
+  margin-right: auto;
   align-items: center;
+}
+.filters input {
+  min-width: 80%;
+  border-radius: 6px;
+}
+.filters button {
+  border-radius: 6px;
 }
 .conversation {
   display: flex;
@@ -457,10 +479,17 @@ main {
   flex-direction: column;
   gap: 15px;
 }
+.registration button {
+  max-width: fit-content;
+  border-radius: 6px;
+}
 .logout {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.logout button {
+  border-radius: 6px;
 }
 .userProfileButtons {
   display: flex;
@@ -468,8 +497,8 @@ main {
 }
 .deleteMessage {
   display: flex;
+  justify-content: center;
   gap: 10px;
-  justify-content: flex-end;
 }
 .deleteMessage button {
   border-radius: 20px;
@@ -478,7 +507,7 @@ main {
 }
 .deleteMessage button:hover {
   transform: scale(1.1);
-  background-color: var(--issue);
+  background-color: var(--choose);
 }
 .textButton {
   background: none;
@@ -504,7 +533,7 @@ main {
   margin-left: 4px;
 }
 .quote {
-  background-color: rgba(241, 208, 98, 0.267);
+  background-color: rgba(159, 141, 83, 0.327);
   padding: 5px;
   color: var(--text);
   border-radius: 6px;

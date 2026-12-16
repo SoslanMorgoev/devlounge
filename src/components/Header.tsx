@@ -8,7 +8,7 @@ export function Header() {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const unread = useNotificationStore((state) => state.unread);
-  
+
   return (
     <header className="header">
       <h1>DevLounge</h1>
@@ -17,6 +17,9 @@ export function Header() {
           <ul className="navigationList">
             <li>
               <NavLink to="/">👤Users</NavLink>
+            </li>
+            <li>
+              <NavLink to="/posts">📷Posts</NavLink>
             </li>
             <li>
               <NavLink to="/chats">

@@ -19,6 +19,13 @@ export type NewMessage = {
   receiver_id: string;
   text: string;
 };
+export type Post = {
+  id: string;
+  user_id: string;
+  text: string;
+  created_at: string;
+  profiles: { name: string };
+};
 export type Category = "frontend" | "backend" | "fullstack";
 export type CategoryFilter = Category | "all";
 export type SelectedUser = User | null;
