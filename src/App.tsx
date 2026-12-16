@@ -14,6 +14,7 @@ import { useAuthStore } from "./store/authStore";
 import { RequireAuth } from "./components/RequireAuth";
 import { useMessageRealtime } from "./hooks/useMessageRealtime";
 import { PostsPage } from "./pages/PostsPage";
+import { PostPage } from "./pages/PostPage";
 
 function App() {
   const setUser = useAuthStore((state) => state.setUser);
@@ -84,6 +85,14 @@ function App() {
             element={
               <RequireAuth>
                 <PostsPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/posts/:postId"
+            element={
+              <RequireAuth>
+                <PostPage />
               </RequireAuth>
             }
           />

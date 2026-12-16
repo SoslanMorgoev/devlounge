@@ -26,6 +26,9 @@ export type Post = {
   created_at: string;
   profiles: { name: string };
 };
+export type NewPost = {
+  text: string;
+};
 export type Category = "frontend" | "backend" | "fullstack";
 export type CategoryFilter = Category | "all";
 export type SelectedUser = User | null;
