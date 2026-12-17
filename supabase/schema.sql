@@ -93,3 +93,30 @@ create policy "Users delete own files"
   );
   
   alter table posts add column image_url text;
+
+create table comments (
+  id uuid primary key default gen_random_uuid(),
+  post_id uuid not null references posts(id) on delete cascade,
+  user_id uuid not null default auth.uid() references profiles(id) on delete cascade,
+  reply_to uuid references comments(id) on delete cascade,
+  text text not null check (char_length(text) between 1 and 1000),
+  created_at timestamptz not null default now()
+);
+
+alter table comments enable row level security;
+
+create policy "Logged in users can see comments"
+  on comments for select to authenticated using (true);
+
+create policy "Users can create their own comments"
+  on comments for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "Users can delete their own comments"
+  on comments for delete to authenticated
+  using ((select auth.uid()) = user_id);
+
+  create policy "Users can update their own comments"
+  on comments for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
