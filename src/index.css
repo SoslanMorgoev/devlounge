@@ -131,32 +131,48 @@ a {
 .header h1 {
   color: var(--text);
 }
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.logo span {
+  color: var(--accent);
+}
 .navigationList {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px;
-  font-size: 1rem;
+  gap: 4px;
+  margin: 0px;
+  padding: 4px;
+  font-size: 0.9rem;
   list-style: none;
+  background-color: var(--surface);
+  border-radius: 999px;
 }
 .navigationList a {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   white-space: nowrap;
   text-decoration: none;
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
   color: var(--text);
-  transform: background-color 0.2s;
+  opacity: 0.7;
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    opacity 0.2s;
 }
 .navigationList a:hover {
-  background-color: var(--surface);
+  opacity: 1;
+  background-color: #ffffff0d;
 }
 .navigationList a.active {
-  background-color: var(--accent);
-  color: var(--bg);
-  font-weight: bold;
+  opacity: 1;
+  background-color: var(--send);
+  color: var(--chatsList);
 }
 .addPost {
   border-radius: 999px;
@@ -723,6 +739,11 @@ main {
   }
   .header {
     flex-direction: column;
+  }
+  .navigationList {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 16px;
   }
   .filters {
     flex-wrap: wrap;
