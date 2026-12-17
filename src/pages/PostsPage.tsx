@@ -8,6 +8,7 @@ export function PostsPage() {
   const [isOpen, setIsOpen] = useState(false);
   const addPost = useCreatePost();
   const [postText, setPostText] = useState("");
+  const [file, setFile] = useState<File | null>(null);
   if (isPending) return <p>Loading...</p>;
   if (isError) return <p>Ops,something went wrong</p>;
   return (
@@ -19,31 +20,41 @@ export function PostsPage() {
         <div className="overlay">
           <div className="popUp">
             <form
+              className="newPostForm"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!postText.trim()) return;
+                if (!postText.trim() || !file) return;
                 addPost.mutate(
-                  { text: postText },
+                  { text: postText.trim(), file },
                   {
                     onSuccess: () => {
                       setPostText("");
                       setIsOpen(false);
+                      setFile(null);
                     },
                   },
                 );
               }}
             >
               <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              />
+              <input
                 value={postText}
                 onChange={(e) => setPostText(e.target.value)}
               />
               <button type="submit">Post it</button>
+              <button type="button" onClick={() => setIsOpen(false)}>
+                x
+              </button>
             </form>
           </div>
         </div>
       )}
       {posts.length > 0 ? (
-        <ul>
+        <ul className="postList">
           {posts.map((p) => (
             <li key={p.id}>
               <PostCard post={p} />

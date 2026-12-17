@@ -22,11 +22,13 @@ export type NewMessage = {
 export type Post = {
   id: string;
   user_id: string;
+  image_url: string | null;
   text: string;
   created_at: string;
   profiles: { name: string };
 };
 export type NewPost = {
+  image_url: string | null;
   text: string;
 };
 export type Category = "frontend" | "backend" | "fullstack";

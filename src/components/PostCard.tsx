@@ -13,6 +13,9 @@ export function PostCard({ post }: { post: Post }) {
     <div>
       <NavLink to={`/profile/${post.user_id}`}>{post.profiles.name}</NavLink>
       <NavLink to={`/posts/${post.id}`}>
+        {post.image_url && (
+          <img className="photo" src={post.image_url} alt={post.text} />
+        )}
         <p>{post.text}</p>
         <p>
           {new Date(post.created_at).toLocaleString("en-US", {

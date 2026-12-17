@@ -543,7 +543,15 @@ main {
   color: var(--text);
   border-radius: 6px;
 }
-
+.photo {
+  max-width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.postList {
+  list-style: none;
+  padding: 0px;
+}
 @media (max-width: 600px) {
   .title {
     font-size: 1.4rem;

@@ -75,3 +75,21 @@ create policy "Users can delete their own posts"
   on posts for delete
   to authenticated
   using ((select auth.uid()) = user_id);
+
+  create policy "Users upload to own folder"
+  on storage.objects for insert
+  to authenticated
+  with check (
+    bucket_id = 'post-images'
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+
+create policy "Users delete own files"
+  on storage.objects for delete
+  to authenticated
+  using (
+    bucket_id = 'post-images'
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+  
+  alter table posts add column image_url text;

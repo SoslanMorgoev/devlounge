@@ -27,7 +27,7 @@ function ChatPage() {
 
   useEffect(() => {
     inputRef.current?.focus();
-  }, []);
+  }, [replyTo]);
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [lastMessage?.id]);
