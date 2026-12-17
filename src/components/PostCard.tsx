@@ -31,7 +31,7 @@ export function PostCard({ post }: { post: Post }) {
         <div>
           <button
             onClick={() =>
-              deletePost.mutate(post.id, {
+              deletePost.mutate(post, {
                 onSuccess: () => {
                   navigate("/posts");
                 },
