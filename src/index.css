@@ -11,6 +11,8 @@
   --newsBg: #1d212c;
   --overlay: #0d0f14cc;
   --choose: rgba(52, 246, 52, 0.58);
+  --send: #8b7cff26;
+  --sendHover: #8b7cff40;
 }
 body {
   background: var(--bg);
@@ -198,13 +200,20 @@ a {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 5px;
+  gap: 8px;
 }
 .conversationForm input {
   flex: 1;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  padding: 9px 16px;
+  background-color: var(--cart);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
 }
-.conversationForm button {
-  font-size: 1.2rem;
+.conversationForm input:focus {
+  border-color: var(--accent);
 }
 .replyingTo {
   display: flex;
@@ -551,6 +560,162 @@ main {
 .postList {
   list-style: none;
   padding: 0px;
+}
+.comment {
+  position: relative;
+  background-color: var(--cart);
+  border-radius: 10px;
+  padding: 8px 36px 8px 10px;
+}
+.commentHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.commentHead a {
+  font-weight: bold;
+  text-decoration: none;
+}
+.commentText {
+  margin: 4px 0px 0px;
+}
+.commentTime {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+.replyButton {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.7;
+  cursor: pointer;
+}
+.replyButton:hover {
+  opacity: 1;
+}
+.comments {
+  margin-top: 16px;
+}
+.commentsList {
+  list-style: none;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.replies {
+  margin-top: 8px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+}
+.seeMore {
+  background: none;
+  border: none;
+  padding: 4px 0px 0px 12px;
+  color: var(--text);
+  opacity: 0.5;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.seeMore:hover {
+  opacity: 1;
+}
+.comments form {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.postCard {
+  background-color: var(--cart);
+  border-radius: 12px;
+  padding: 10px;
+  max-width: 500px;
+}
+.postHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.postHead a {
+  font-weight: bold;
+  text-decoration: none;
+}
+.postMenu {
+  background: none;
+  border: none;
+  color: var(--text);
+  opacity: 0.5;
+  cursor: pointer;
+}
+.postMenu:hover {
+  opacity: 1;
+}
+.postConfirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.postConfirm #deleteButton {
+  background-color: var(--issue);
+  border: none;
+  border-radius: 5px;
+  color: white;
+}
+.postBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.postComments {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: var(--chatsList);
+}
+.postText {
+  margin: 0px;
+}
+.postTime {
+  font-size: 0.6rem;
+  opacity: 0.5;
+}
+.sendButton {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--send);
+  color: var(--chatsList);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+.sendButton:hover {
+  background-color: var(--sendHover);
+}
+.sendButton:active {
+  transform: scale(0.9);
 }
 @media (max-width: 600px) {
   .title {

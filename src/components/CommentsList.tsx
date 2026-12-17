@@ -23,9 +23,9 @@ export function CommentsList({ postId }: { postId: string }) {
   const commentInfo = comments.find((c) => c.id === replyTo);
 
   return (
-    <article>
+    <article className="comments">
       {mainComments.length > 0 ? (
-        <ul>
+        <ul className="commentsList">
           {reply.map((comment) => (
             <li key={comment.id}>
               <CommentItem
@@ -37,7 +37,7 @@ export function CommentsList({ postId }: { postId: string }) {
               {comment.replies.length > 0 && (
                 <div>
                   {isOpen === comment.id && (
-                    <ul>
+                    <ul className="commentsList replies">
                       {comment.replies.map((r) => (
                         <li key={r.id}>
                           <CommentItem
@@ -51,6 +51,7 @@ export function CommentsList({ postId }: { postId: string }) {
                     </ul>
                   )}
                   <button
+                    className="seeMore"
                     onClick={() => {
                       setIsOpen(isOpen === comment.id ? null : comment.id);
                     }}
@@ -70,7 +71,10 @@ export function CommentsList({ postId }: { postId: string }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (!text.trim()) return;
+          const body = text.startsWith("@")
+            ? text.slice(text.indexOf(":") + 2)
+            : text;
+          if (!body.trim()) return;
           addComment.mutate(
             {
               reply_to: replyTo,
@@ -87,26 +91,47 @@ export function CommentsList({ postId }: { postId: string }) {
         }}
       >
         {replyTo && (
-          <div>
-            <p>Reply to: {commentInfo?.profiles.name}</p>
+          <div className="replyingTo">
+            <div className="replyClose">
+              <p>Reply to: {commentInfo?.profiles.name}</p>
+
+              <button
+                id="closeButton"
+                type="button"
+                onClick={() => {
+                  setReplyTo(null);
+                  setText("");
+                }}
+              >
+                X
+              </button>
+            </div>
             <p>{commentInfo?.text}</p>
-            <button
-              type="button"
-              onClick={() => {
-                setReplyTo(null);
-                setText("");
-              }}
-            >
-              x
-            </button>
           </div>
         )}
-        <input
-          ref={inputRef}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-        />
-        <button type="submit">⬆</button>
+        <div className="conversationForm">
+          <input
+            ref={inputRef}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Add a comment..."
+          />
+          <button className="sendButton" type="submit">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 19V5" />
+              <path d="M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
       </form>
     </article>
   );

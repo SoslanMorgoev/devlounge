@@ -12,7 +12,7 @@ export function PostPage() {
   if (isError) return <p>Ops, something went wrong!</p>;
   return (
     <div>
-      <PostCard post={post} />
+      <PostCard post={post} postId={Id} />
       <CommentsList postId={Id} />
     </div>
   );

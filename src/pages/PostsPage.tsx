@@ -57,7 +57,7 @@ export function PostsPage() {
         <ul className="postList">
           {posts.map((p) => (
             <li key={p.id}>
-              <PostCard post={p} />
+              <PostCard post={p} postId={p.id} />
             </li>
           ))}
         </ul>
