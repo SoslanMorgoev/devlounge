@@ -23,7 +23,7 @@ export function AccountDraft({
       <p className="avatar">{profile.name[0].toUpperCase()}</p>
       <ul>
         <li>
-          Name:{" "}
+          Name:
           <input
             required
             value={inputName}
@@ -32,7 +32,7 @@ export function AccountDraft({
           />
         </li>
         <li>
-          Position:{" "}
+          Position:
           <select
             value={draftCategory}
             onChange={(e) => setDraftCategory(e.target.value as Category)}
@@ -43,13 +43,13 @@ export function AccountDraft({
           </select>
         </li>
         <li>
-          Status:{" "}
+          Status:
           <label className={draftStatus.length > 50 ? "red" : "none"}>
             <input
               value={draftStatus}
               placeholder="Text about yourself..."
               onChange={(e) => setDraftStatus(e.target.value)}
-            />{" "}
+            />
             {draftStatus.length}/60
           </label>
         </li>

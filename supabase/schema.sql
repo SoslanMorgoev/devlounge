@@ -128,3 +128,29 @@ create policy "Users can edit their own messages"
   to authenticated
   using ((select auth.uid()) = sender_id)
   with check ((select auth.uid()) = sender_id);
+
+  alter table profiles add column avatar_url text;
+
+create policy "Users upload own avatar"
+  on storage.objects for insert
+  to authenticated
+  with check (
+    bucket_id = 'avatars'
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+
+create policy "Users delete own avatar"
+  on storage.objects for delete
+  to authenticated
+  using (
+    bucket_id = 'avatars'
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );
+
+create policy "Users see own files"
+  on storage.objects for select
+  to authenticated
+  using (
+    bucket_id in ('avatars', 'post-images')
+    and (storage.foldername(name))[1] = (select auth.uid()::text)
+  );

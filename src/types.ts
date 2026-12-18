@@ -1,5 +1,6 @@
 export type User = {
   id: string;
+  avatar_url: string | null;
   name: string;
   category: Category;
   status: string;

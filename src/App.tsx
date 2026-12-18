@@ -4,7 +4,6 @@ import ProfilePage from "./pages/ProfilePage";
 import ChatPage from "./pages/ChatPages/ChatPage";
 import { Header } from "./components/Header";
 import { ChatsPage } from "./pages/ChatPages/ChatsPage";
-import { AccountPage } from "./pages/AccountPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { NewsPage } from "./pages/NewsPage";
 import { LogInPage } from "./pages/LoginPage";
@@ -72,14 +71,7 @@ function App() {
               </RequireAuth>
             }
           />
-          <Route
-            path="/settings/account"
-            element={
-              <RequireAuth>
-                <AccountPage />
-              </RequireAuth>
-            }
-          />
+
           <Route
             path="/posts"
             element={

@@ -62,7 +62,7 @@ export function Header() {
 
       {user ? (
         <div className="logout">
-          <NavLink to="/settings/account">{user.email}</NavLink>
+          <NavLink to={`/profile/${user.id}`}>{user.email}</NavLink>
 
           <button
             onClick={async () => {
