@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Message } from "../types";
-import { supabase } from "../lib/supabase";
+import type { Message } from "../../types";
+import { supabase } from "../../lib/supabase";
 
 export function useConversation(id: string | undefined) {
   return useQuery<Message[]>({

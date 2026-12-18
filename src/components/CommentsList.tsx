@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { useComments } from "../hooks/useComments";
+import { useComments } from "../hooks/commentHooks/useComments";
 import { CommentItem } from "./CommentItem";
-import { useAddComment } from "../hooks/useAddComment";
+import { useAddComment } from "../hooks/commentHooks/useAddComment";
+
 
 export function CommentsList({ postId }: { postId: string }) {
   const { data: comments, isPending, isError } = useComments(postId);

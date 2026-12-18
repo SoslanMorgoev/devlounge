@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "../lib/supabase";
-import type { NewPost } from "../types";
-import { useAuthStore } from "../store/authStore";
+import { supabase } from "../../lib/supabase";
+import type { NewPost } from "../../types";
+import { useAuthStore } from "../../store/authStore";
 
 export function useCreatePost() {
   const queryClient = useQueryClient();

@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { Message } from "../types";
 import { supabase } from "../lib/supabase";
 import { partnerOf } from "../utils/partnerOf";
-import { useResetUnread } from "../hooks/useResetUnread";
+import { useResetUnread } from "../hooks/messageHooks/useResetUnread";
 
 export function ChatsPage() {
   useResetUnread();

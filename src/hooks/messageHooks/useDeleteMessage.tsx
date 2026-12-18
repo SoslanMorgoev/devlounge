@@ -1,13 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { NewMessage } from "../types";
-import { supabase } from "../lib/supabase";
+import { supabase } from "../../lib/supabase";
 
-export function useSendMessage() {
+export function useDeleteMessage() {
   const queryClient = useQueryClient();
-
   return useMutation({
-    mutationFn: async (message: NewMessage) => {
-      const { error } = await supabase.from("messages").insert(message);
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("messages").delete().eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {

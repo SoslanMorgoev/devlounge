@@ -1,9 +1,9 @@
 import { NavLink, useNavigate } from "react-router";
 import type { Post } from "../types";
-import { useDeletePost } from "../hooks/useDeletePost";
+import { useDeletePost } from "../hooks/postHooks/useDeletePost";
 import { useState } from "react";
 import { useAuthStore } from "../store/authStore";
-import { useComments } from "../hooks/useComments";
+import { useComments } from "../hooks/commentHooks/useComments";
 
 export function PostCard({ post, postId }: { post: Post; postId: string }) {
   const deletePost = useDeletePost();

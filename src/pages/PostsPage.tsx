@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PostCard } from "../components/PostCard";
-import { usePosts } from "../hooks/usePosts";
-import { useCreatePost } from "../hooks/useCreatePost";
+import { usePosts } from "../hooks/postHooks/usePosts";
+import { useCreatePost } from "../hooks/postHooks/useCreatePost";
 
 export function PostsPage() {
   const { data: posts, isPending, isError } = usePosts();

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useProfile } from "../hooks/useProfile";
 import { useAuthStore } from "../store/authStore";
-import { useSendMessage } from "../hooks/useSendMessage";
-import { useConversation } from "../hooks/useConversation";
-import { useDeleteMessage } from "../hooks/useDeleteMessage";
+import { useSendMessage } from "../hooks/messageHooks/useSendMessage";
+import { useConversation } from "../hooks/messageHooks/useConversation";
+import { useDeleteMessage } from "../hooks/messageHooks/useDeleteMessage";
 import { formatTime } from "../utils/formatTime";
-import { useResetUnread } from "../hooks/useResetUnread";
+import { useResetUnread } from "../hooks/messageHooks/useResetUnread";
+import { useUpdateMessage } from "../hooks/messageHooks/useUpdateMessage";
+import { DeleteIcon, EditIcon, ReplyIcon } from "../components/Icons";
 
 function ChatPage() {
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -18,6 +20,9 @@ function ChatPage() {
   const { data: messages } = useConversation(id);
   const userId = id ?? "";
   const [messageInput, setMessageInput] = useState("");
+  const [isEditing, setIsEditing] = useState<string | null>(null);
+  const [draftMessage, setDraftMessage] = useState("");
+  const editMessage = useUpdateMessage();
   const lastMessage = messages?.at(-1);
   const { data: user, isPending, isError } = useProfile(id);
   const deleteMessage = useDeleteMessage();
@@ -55,22 +60,30 @@ function ChatPage() {
                   {messages.find((m) => m.id === message.reply_to)?.text}
                 </div>
               )}
-              {message.sender_id === me?.id ? (
-                <div className="messageText">
-                  <button
-                    className="textButton"
-                    onClick={() =>
-                      setSelectedId(
-                        selectedId === message.id ? null : message.id,
-                      )
-                    }
-                  >
-                    {message.text}
+              {isEditing === message.id ? (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (!draftMessage.trim()) return;
+                    editMessage.mutate(
+                      { id: message.id, text: draftMessage },
+                      {
+                        onSuccess: () => {
+                          setIsEditing(null);
+                        },
+                      },
+                    );
+                  }}
+                >
+                  <input
+                    value={draftMessage}
+                    onChange={(e) => setDraftMessage(e.target.value)}
+                  />
+                  <button type="submit">Save</button>
+                  <button type="button" onClick={() => setIsEditing(null)}>
+                    Cancel
                   </button>
-                  <span className="messageTime">
-                    {formatTime(message.created_at)}
-                  </span>
-                </div>
+                </form>
               ) : (
                 <div className="messageText">
                   <button
@@ -89,26 +102,41 @@ function ChatPage() {
                 </div>
               )}
               {selectedId === message.id && (
-                <div className="deleteMessage">
+                <div className="messageMenu">
                   <button
                     onClick={() => {
                       setReplyTo(message.id);
                       setSelectedId(null);
                     }}
                   >
+                    <ReplyIcon />
                     Reply
                   </button>
+
                   {message.sender_id === me?.id && (
-                    <button
-                      onClick={() => {
-                        deleteMessage.mutate(message.id);
-                        new Audio("/deleteSms.mp3").play();
-                      }}
-                    >
-                      Delete
-                    </button>
+                    <>
+                      <button
+                        onClick={() => {
+                          setIsEditing(message.id);
+                          setDraftMessage(message.text);
+                          setSelectedId(null);
+                        }}
+                      >
+                        <EditIcon />
+                        Edit
+                      </button>
+                      <button
+                        className="deleteButton"
+                        onClick={() => {
+                          deleteMessage.mutate(message.id);
+                          new Audio("/deleteSms.mp3").play();
+                        }}
+                      >
+                        <DeleteIcon />
+                        Delete
+                      </button>
+                    </>
                   )}
-                  <button onClick={() => setSelectedId(null)}>Cancel</button>
                 </div>
               )}
             </li>

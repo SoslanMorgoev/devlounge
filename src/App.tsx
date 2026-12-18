@@ -12,7 +12,7 @@ import { useEffect } from "react";
 import { supabase } from "./lib/supabase";
 import { useAuthStore } from "./store/authStore";
 import { RequireAuth } from "./components/RequireAuth";
-import { useMessageRealtime } from "./hooks/useMessageRealtime";
+import { useMessageRealtime } from "./hooks/messageHooks/useMessageRealtime";
 import { PostsPage } from "./pages/PostsPage";
 import { PostPage } from "./pages/PostPage";
 

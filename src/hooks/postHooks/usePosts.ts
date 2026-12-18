@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Post } from "../types";
-import { supabase } from "../lib/supabase";
+import type { Post } from "../../types";
+import { supabase } from "../../lib/supabase";
 
 export function usePosts() {
   return useQuery<Post[]>({

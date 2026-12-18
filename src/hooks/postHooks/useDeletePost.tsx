@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "../lib/supabase";
-import type { Post } from "../types";
+import { supabase } from "../../lib/supabase";
+import type { Post } from "../../types";
 
 export function useDeletePost() {
   const queryClient = useQueryClient();

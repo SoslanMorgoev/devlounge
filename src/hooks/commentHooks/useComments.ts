@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "../lib/supabase";
-import type { Comment } from "../types";
+import { supabase } from "../../lib/supabase";
+import type { Comment } from "../../types";
 
 export function useComments(postId: string) {
   return useQuery<Comment[]>({

@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { supabase } from "../lib/supabase";
-import { useAuthStore } from "../store/authStore";
-import { useNotificationStore } from "../store/notificationStore";
+import { supabase } from "../../lib/supabase";
+import { useAuthStore } from "../../store/authStore";
+import { useNotificationStore } from "../../store/notificationStore";
 
 export function useMessageRealtime() {
   const queryClient = useQueryClient();

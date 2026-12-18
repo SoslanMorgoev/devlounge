@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { supabase } from "../lib/supabase";
-import type { NewComment } from "../types";
+import { supabase } from "../../lib/supabase";
+import type { NewComment } from "../../types";
 
 export function useAddComment() {
   const queryClient = useQueryClient();
