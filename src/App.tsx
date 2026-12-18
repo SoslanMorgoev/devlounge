@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import MembersPage from "./pages/MembersPage";
 import ProfilePage from "./pages/ProfilePage";
-import ChatPage from "./pages/ChatPage";
+import ChatPage from "./pages/ChatPages/ChatPage";
 import { Header } from "./components/Header";
-import { ChatsPage } from "./pages/ChatsPage";
+import { ChatsPage } from "./pages/ChatPages/ChatsPage";
 import { AccountPage } from "./pages/AccountPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { NewsPage } from "./pages/NewsPage";
@@ -13,8 +13,8 @@ import { supabase } from "./lib/supabase";
 import { useAuthStore } from "./store/authStore";
 import { RequireAuth } from "./components/RequireAuth";
 import { useMessageRealtime } from "./hooks/messageHooks/useMessageRealtime";
-import { PostsPage } from "./pages/PostsPage";
-import { PostPage } from "./pages/PostPage";
+import { PostsPage } from "./pages/PostPages/PostsPage";
+import { PostPage } from "./pages/PostPages/PostPage";
 
 function App() {
   const setUser = useAuthStore((state) => state.setUser);

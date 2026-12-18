@@ -1,4 +1,4 @@
-import type { User, SelectedUser } from "../types";
+import type { User, SelectedUser } from "../../types";
 import MemberCard from "./MemberCard";
 import MemberProfile from "./MemberProfile";
 

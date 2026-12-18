@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { PostCard } from "../components/PostCard";
-import { usePosts } from "../hooks/postHooks/usePosts";
-import { useCreatePost } from "../hooks/postHooks/useCreatePost";
+import { PostCard } from "../../components/PostCard";
+import { usePosts } from "../../hooks/postHooks/usePosts";
+import { useCreatePost } from "../../hooks/postHooks/useCreatePost";
 
 export function PostsPage() {
   const { data: posts, isPending, isError } = usePosts();
@@ -37,12 +37,14 @@ export function PostsPage() {
               }}
             >
               <input
+                className="inputFile"
                 type="file"
                 accept="image/*"
                 onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               />
               <input
                 value={postText}
+                placeholder="Add your description..."
                 onChange={(e) => setPostText(e.target.value)}
               />
               <button type="submit">Post it</button>

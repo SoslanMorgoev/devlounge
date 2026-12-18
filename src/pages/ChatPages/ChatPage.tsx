@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
-import { useProfile } from "../hooks/useProfile";
-import { useAuthStore } from "../store/authStore";
-import { useSendMessage } from "../hooks/messageHooks/useSendMessage";
-import { useConversation } from "../hooks/messageHooks/useConversation";
-import { useDeleteMessage } from "../hooks/messageHooks/useDeleteMessage";
-import { formatTime } from "../utils/formatTime";
-import { useResetUnread } from "../hooks/messageHooks/useResetUnread";
-import { useUpdateMessage } from "../hooks/messageHooks/useUpdateMessage";
-import { DeleteIcon, EditIcon, ReplyIcon } from "../components/Icons";
+import { useProfile } from "../../hooks/useProfile";
+import { useAuthStore } from "../../store/authStore";
+import { useSendMessage } from "../../hooks/messageHooks/useSendMessage";
+import { useConversation } from "../../hooks/messageHooks/useConversation";
+import { useDeleteMessage } from "../../hooks/messageHooks/useDeleteMessage";
+import { formatTime } from "../../utils/formatTime";
+import { useResetUnread } from "../../hooks/messageHooks/useResetUnread";
+import { useUpdateMessage } from "../../hooks/messageHooks/useUpdateMessage";
+import { DeleteIcon, EditIcon, ReplyIcon } from "../../components/Icons";
 
 function ChatPage() {
   const bottomRef = useRef<HTMLDivElement>(null);

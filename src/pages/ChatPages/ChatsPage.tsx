@@ -1,11 +1,11 @@
 import { Link } from "react-router";
-import { useAuthStore } from "../store/authStore";
-import { useProfiles } from "../hooks/useProfiles";
+import { useAuthStore } from "../../store/authStore";
+import { useProfiles } from "../../hooks/useProfiles";
 import { useQuery } from "@tanstack/react-query";
-import type { Message } from "../types";
-import { supabase } from "../lib/supabase";
-import { partnerOf } from "../utils/partnerOf";
-import { useResetUnread } from "../hooks/messageHooks/useResetUnread";
+import type { Message } from "../../types";
+import { supabase } from "../../lib/supabase";
+import { partnerOf } from "../../utils/partnerOf";
+import { useResetUnread } from "../../hooks/messageHooks/useResetUnread";
 
 export function ChatsPage() {
   useResetUnread();

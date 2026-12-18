@@ -1,6 +1,6 @@
 import { useState } from "react";
-import MembersList from "../components/MembersList";
-import MembersFilter from "../components/MembersFilter";
+import MembersList from "../components/memberComponents/MembersList";
+import MembersFilter from "../components/memberComponents/MembersFilter";
 import { useFilterStore } from "../store/filterStore";
 import type { SelectedUser } from "../types";
 import { useProfiles } from "../hooks/useProfiles";

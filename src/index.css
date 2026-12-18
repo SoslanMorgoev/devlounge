@@ -113,8 +113,9 @@ a {
 .msgme {
   position: relative;
   padding: 7px 5px;
-  border-radius: 10px;
+  border-radius: 16px;
   margin-left: auto;
+  max-width: 70%;
   background-color: var(--me);
 }
 .msgme .messageMenu {
@@ -127,6 +128,7 @@ a {
   border-radius: 10px;
   padding: 7px 5px;
   margin-right: auto;
+  max-width: 70%;
   background-color: var(--them);
 }
 .msgthem .messageMenu {
@@ -194,6 +196,28 @@ a {
   text-align: center;
   font-weight: bold;
   font-size: 1.2rem;
+}
+.newPostForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.newPostForm input {
+  min-width: 90%;
+  border-radius: 6px;
+}
+.newPostForm button {
+  background-color: var(--accent);
+  border-radius: 6px;
+  color: var(--text);
+  width: 50%;
+  opacity: 0.8;
+}
+.newPostForm button:hover {
+  opacity: 1;
+}
+.inputFile {
+  height: 200px;
 }
 .filters {
   display: flex;
@@ -577,6 +601,7 @@ main {
 .textButton {
   background: none;
   border: none;
+  width: fit-content;
   color: var(--text);
 }
 .messageTime {

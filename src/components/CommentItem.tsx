@@ -125,7 +125,7 @@ export function CommentItem({
             <div>
               <p>You sure!?</p>
               <span>
-                If you delete this comment, it's delete all this block!!
+                If you delete this comment, it deletes all this block!!
               </span>
             </div>
           )}

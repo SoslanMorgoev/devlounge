@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
-import { PostCard } from "../components/PostCard";
-import { usePost } from "../hooks/postHooks/usePost";
-import { CommentsList } from "../components/CommentsList";
+import { PostCard } from "../../components/PostCard";
+import { usePost } from "../../hooks/postHooks/usePost";
+import { CommentsList } from "../../components/CommentsList";
 
 export function PostPage() {
   const { postId } = useParams();
