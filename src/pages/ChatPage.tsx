@@ -62,6 +62,7 @@ function ChatPage() {
               )}
               {isEditing === message.id ? (
                 <form
+                  className="editMessageMenu"
                   onSubmit={(e) => {
                     e.preventDefault();
                     if (!draftMessage.trim()) return;

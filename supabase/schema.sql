@@ -120,3 +120,11 @@ create policy "Users can delete their own comments"
   on comments for update to authenticated
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
+
+
+create policy "Users can edit their own messages"
+  on messages
+  for update
+  to authenticated
+  using ((select auth.uid()) = sender_id)
+  with check ((select auth.uid()) = sender_id);

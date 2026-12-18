@@ -20,6 +20,7 @@ export function Header() {
     <header className="header">
       <h1 className="logo">
         Dev<span>Lounge</span>
+        <span id="version">v_0.6</span>
       </h1>
       <div>
         <nav>

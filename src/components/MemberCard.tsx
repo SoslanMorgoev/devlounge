@@ -10,9 +10,11 @@ function MemberCard({
   return (
     <>
       <div className="memberCard chat">
-        <p>{user.name}</p>
-        <p>{user.status}</p>
-        <button onClick={() => onSelect(user)}>Show details</button>
+        <button className="memberCart" onClick={() => onSelect(user)}>
+          <h3 className="avatar">{user.name[0].toUpperCase()}</h3>
+          <p>{user.name}</p>
+          <p>{user.status}</p>
+        </button>
       </div>
     </>
   );

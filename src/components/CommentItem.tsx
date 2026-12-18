@@ -4,6 +4,7 @@ import { useDeleteComment } from "../hooks/commentHooks/useDeleteComment";
 import { useUpdateComments } from "../hooks/commentHooks/useUpdateComments";
 import { useAuthStore } from "../store/authStore";
 import { useState } from "react";
+import { DeleteIcon, EditIcon, ReplyIcon } from "./Icons";
 
 export function CommentItem({
   comment,
@@ -40,6 +41,7 @@ export function CommentItem({
       {isEditing ? (
         <div>
           <form
+            className="editCommentMenu"
             onSubmit={(e) => {
               e.preventDefault();
               if (!editDraft.trim()) return;
@@ -54,6 +56,7 @@ export function CommentItem({
               );
             }}
           >
+            <p>{comment.text}</p>
             <input
               value={editDraft}
               onChange={(e) => setEditDraft(e.target.value)}
@@ -78,7 +81,7 @@ export function CommentItem({
         {menu ? "X" : "•••"}
       </button>
       {menu && (
-        <div>
+        <div className="messageMenu">
           <button
             onClick={() => {
               replyTo(comment.id);
@@ -87,18 +90,10 @@ export function CommentItem({
               setMenu(false);
             }}
           >
-            ↩ reply
+            <ReplyIcon /> Reply
           </button>
           {comment.user_id === me?.id && (
-            <div>
-              <button
-                onClick={() => {
-                  setIsDelete((p) => !p);
-                  setMenu(false);
-                }}
-              >
-                🗑️delete
-              </button>
+            <>
               <button
                 onClick={() => {
                   setEditDraft(comment.text);
@@ -106,27 +101,45 @@ export function CommentItem({
                   setMenu(false);
                 }}
               >
-                🖋️edit
+                <EditIcon />
+                Edit
               </button>
-            </div>
+              <button
+                className="deleteButton"
+                onClick={() => {
+                  setIsDelete((p) => !p);
+                  setMenu(false);
+                }}
+              >
+                <DeleteIcon />
+                Delete
+              </button>
+            </>
           )}
         </div>
       )}
 
       {isDelete && (
-        <div>
+        <div className="editCommentMenu">
           {comment.reply_to === null && (
             <div>
-              <span>You sure!?</span>
+              <p>You sure!?</p>
               <span>
                 If you delete this comment, it's delete all this block!!
               </span>
             </div>
           )}
-          <button onClick={() => deleteComment.mutate(comment.id)}>
+          <button
+            className="deleteButton"
+            onClick={() => deleteComment.mutate(comment.id)}
+          >
             Delete
           </button>
-          <button onClick={() => setIsDelete(false)} id="closeButton">
+          <button
+            className="cancelButton"
+            onClick={() => setIsDelete(false)}
+            id="closeButton"
+          >
             Cancel
           </button>
         </div>
