@@ -1,4 +1,5 @@
 import type { User } from "../../types";
+import { Avatar } from "../Avatar";
 
 function MemberCard({
   user,
@@ -11,7 +12,7 @@ function MemberCard({
     <>
       <div className="memberCard chat">
         <button className="memberCart" onClick={() => onSelect(user)}>
-          <h3 className="avatar">{user.name[0].toUpperCase()}</h3>
+          <Avatar user={user} />
           <p>{user.name}</p>
           <p>{user.status}</p>
         </button>

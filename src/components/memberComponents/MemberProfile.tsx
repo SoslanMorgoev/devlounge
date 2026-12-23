@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import type { User } from "../../types";
+import { Avatar } from "../Avatar";
 
 export function MemberProfile({
   user,
@@ -14,7 +15,7 @@ export function MemberProfile({
         <button id="closeButton" onClick={onClose}>
           ✕
         </button>
-        <p className="avatar">{user.name[0].toUpperCase()}</p>
+        <Avatar user={user} />
         <h3>name: {user.name}</h3>
         <p>status: {user.status}</p>
         <p>positions: {user.category}</p>

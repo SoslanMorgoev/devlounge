@@ -6,6 +6,7 @@ import type { Message } from "../../types";
 import { supabase } from "../../lib/supabase";
 import { partnerOf } from "../../utils/partnerOf";
 import { useResetUnread } from "../../hooks/messageHooks/useResetUnread";
+import { Avatar } from "../../components/Avatar";
 
 export function ChatsPage() {
   useResetUnread();
@@ -41,7 +42,7 @@ export function ChatsPage() {
           return (
             <li key={user.id}>
               <Link to={`/chat/${user.id}`}>
-                <div className="avatar">{user.name[0]}</div>
+                <Avatar user={user} />
                 <div className="chatInfo">
                   <h3>{user.name}</h3>
                   <p className="lastMessage">{lastMessage?.text}</p>

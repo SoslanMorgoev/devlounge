@@ -4,6 +4,7 @@ import { useUserPosts } from "../hooks/postHooks/useUserPosts";
 import { useAuthStore } from "../store/authStore";
 import { useState } from "react";
 import { AccountDraft } from "../components/AccountDraft";
+import { Avatar } from "../components/Avatar";
 
 function ProfilePage() {
   const { id } = useParams();
@@ -38,6 +39,7 @@ function ProfilePage() {
 
   return (
     <div className="profile">
+      <Avatar user={user} />
       <ul className="profileInfo">
         <li>Name: {user.name}</li>
         <li>category: {user.category}</li>

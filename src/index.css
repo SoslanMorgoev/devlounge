@@ -340,6 +340,9 @@ main {
   background-color: var(--accent);
   flex-shrink: 0;
 }
+img.avatar {
+  object-fit: cover;
+}
 .title {
   font-size: 2rem;
 }

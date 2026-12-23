@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Category, User } from "../types";
 import { supabase } from "../lib/supabase";
 import { useQueryClient } from "@tanstack/react-query";
+import { Avatar } from "./Avatar";
 
 export function AccountDraft({
   profile,
@@ -18,10 +19,18 @@ export function AccountDraft({
   const [draftCategory, setDraftCategory] = useState<Category>(
     profile.category,
   );
+  const [file, setFile] = useState<File | null>(null);
   return (
     <div className="accountDraft">
-      <p className="avatar">{profile.name[0].toUpperCase()}</p>
+      <Avatar user={profile} />
       <ul>
+        <li>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          />
+        </li>
         <li>
           Name:
           <input
@@ -58,12 +67,27 @@ export function AccountDraft({
         <button
           onClick={async () => {
             if (!inputName.trim() || draftStatus.length > 60) return;
+            let avatar_url = profile.avatar_url;
+            if (file) {
+              const ext = file.name.split(".").pop();
+              const path = `${profile.id}/${Date.now()}.${ext}`;
+              const { error: uploadError } = await supabase.storage
+                .from("avatars")
+                .upload(path, file);
+              if (uploadError) return;
+
+              const { data } = supabase.storage
+                .from("avatars")
+                .getPublicUrl(path);
+              avatar_url = data.publicUrl;
+            }
             const { error } = await supabase
               .from("profiles")
               .update({
                 name: userName,
                 category: draftCategory,
                 status: draftStatus,
+                avatar_url: avatar_url,
               })
               .eq("id", profile.id);
             if (error) {
