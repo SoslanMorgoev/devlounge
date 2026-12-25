@@ -1,6 +1,6 @@
 # DevLounge
 
-A small community app for developers: find people, chat in real time, and read dev news.
+A small community app for developers: find people, share posts with photos, discuss them in comments, chat in real time, and read dev news.
 
 **Live demo:** https://devlounge-mu.vercel.app
 
@@ -8,15 +8,36 @@ A small community app for developers: find people, chat in real time, and read d
 
 ## Features
 
+**Account and profile**
+
 - Sign up and log in with email and password
-- Members list with search and a filter by position (frontend / backend / fullstack)
-- Member profiles
-- Private messages that appear in real time, without reloading the page
-- Chats list with the last message of each conversation
-- News feed from dev.to with search by tag
-- Edit your own name, position and status
-- Choose a default tag for the news feed
+- Profile with an avatar, position, status and a grid of the user's posts
+- Edit your own profile and upload an avatar
 - Pages are only available after logging in (except News and Login)
+
+**Members**
+
+- Members list with search and a filter by position (frontend / backend / fullstack)
+- Quick member card with buttons to open the profile or start a chat
+
+**Posts and comments**
+
+- Feed of posts from all users, newest first
+- Create a post with a photo; delete your own posts (the photo is removed from storage too)
+- Comments under each post, with replies grouped into threads ("see more" / "see less")
+- Edit and delete your own comments
+
+**Chat**
+
+- Private messages that appear in real time, without reloading the page
+- Reply to a message (the original is shown as a quote), edit and delete your own messages
+- Chats list with the last message of each conversation
+- Counter of new messages in the header, with a sound when a message arrives
+
+**News**
+
+- News feed from dev.to with search by tag
+- Choose a default tag for the news feed
 
 ## Tech stack
 
@@ -26,7 +47,7 @@ A small community app for developers: find people, chat in real time, and read d
 | React Router       | Every page has its own URL (`/chats`, `/profile/:id`, ...)                                                         |
 | Zustand            | Shared state for many components without passing props, e.g. the logged-in user. Settings are saved with `persist` |
 | React Query        | Loads data from Supabase and dev.to, caches it, and gives ready loading / error states                             |
-| Supabase           | Backend without writing my own server: database, authentication and realtime updates                               |
+| Supabase           | Backend without writing my own server: database, authentication, realtime updates and file storage for photos      |
 | Vercel             | Hosting; every push to GitHub deploys a new version                                                                |
 
 ## A decision I made myself
@@ -44,6 +65,7 @@ A small community app for developers: find people, chat in real time, and read d
    npm install
    ```
 2. Create a Supabase project and run [`supabase/schema.sql`](./supabase/schema.sql) in its SQL Editor. It creates the tables and the access rules.
+   In Storage, create two public buckets: `post-images` and `avatars`.
 3. Create a file `.env.local` in the project root with your Supabase keys:
    ```
    VITE_SUPABASE_URL=your-project-url
